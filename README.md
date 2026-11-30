@@ -1,6 +1,6 @@
 # Enrico C. Orallo – Portfolio
 
-A deep-sea themed portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge and ocean lighting respond to the dive.
+A cinematic deep-sea portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge, ocean currents, pointer-lit water, and content reveals respond to the dive.
 The visual style pairs a calm underwater palette with crisp photography, readable typography, and a compact navigation menu on mobile.
 
 ## Run it in VS Code
@@ -21,7 +21,8 @@ The visual style pairs a calm underwater palette with crisp photography, readabl
 - Move your pointer underwater to reveal the surroundings with the light.
 - Use the menu button on narrow screens to reach each section.
 - Open project cards for more detail and tap a message bottle to read it.
-- The surface starts bright and automatically darkens as you descend.
+- The ocean starts in deep teal and shifts toward midnight blue as you descend.
+- Watch the light currents drift, guide the desktop light with your pointer, and reveal content as you explore.
 - Submit feedback, then open `index.html?admin` to see locally saved feedback.
 
 ## Receive feedback from real visitors

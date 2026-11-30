@@ -46,12 +46,12 @@
 
   function colorAt(progress) {
     var stops = [
-      [0, 237, 246, 245],
-      [.18, 190, 224, 225],
-      [.4, 83, 151, 164],
-      [.64, 28, 76, 94],
-      [.84, 10, 31, 45],
-      [1, 5, 14, 24]
+      [0, 36, 78, 94],
+      [.18, 27, 66, 84],
+      [.4, 18, 46, 65],
+      [.64, 10, 29, 45],
+      [.84, 5, 17, 29],
+      [1, 2, 10, 19]
     ];
     for (var i = 1; i < stops.length; i += 1) {
       if (progress <= stops[i][0]) {
@@ -64,7 +64,7 @@
         return 'rgb(' + channels.join(', ') + ')';
       }
     }
-    return 'rgb(5, 14, 24)';
+    return 'rgb(2, 10, 19)';
   }
 
   function updateDepth() {
@@ -73,6 +73,7 @@
     var progress = maxScroll ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
 
     root.style.setProperty('--ocean', colorAt(progress));
+    root.style.setProperty('--depth-shift', (progress * 52).toFixed(1) + 'px');
     if (progress < .48) {
       root.removeAttribute('data-deep');
     } else {
@@ -132,6 +133,8 @@
     window.addEventListener('pointermove', function (event) {
       darkness.style.setProperty('--mx', event.clientX + 'px');
       darkness.style.setProperty('--my', event.clientY + 'px');
+      root.style.setProperty('--pointer-x', (((event.clientX / window.innerWidth) - .5) * 28).toFixed(1) + 'px');
+      root.style.setProperty('--pointer-y', (((event.clientY / window.innerHeight) - .5) * 20).toFixed(1) + 'px');
     }, { passive: true });
   }
 
@@ -184,6 +187,21 @@
       });
     }, { rootMargin: '-30% 0px -58% 0px' });
     sections.forEach(function (section) { navObserver.observe(section); });
+
+    if (!reducedMotion) {
+      var revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .12, rootMargin: '0px 0px -24px 0px' });
+      document.querySelectorAll('.section-heading, .project-card, .skill-group, .bottle-notes, .timeline-item, .education-card, .certificate-card, .feedback-form')
+        .forEach(function (element) {
+          element.classList.add('reveal-on-scroll');
+          revealObserver.observe(element);
+        });
+    }
   }
 
   document.querySelectorAll('.project-card').forEach(function (card) {
