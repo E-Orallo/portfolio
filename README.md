@@ -1,6 +1,7 @@
 # Enrico C. Orallo – Portfolio
 
-A fishing-themed portfolio. Pick a fish and the rod reels in the section you want to read.
+A deep-sea themed portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge and ocean lighting respond to the dive.
+The visual style uses restrained pixel-art details, including a locally rendered pixel portrait, with a compact navigation menu on mobile.
 
 ## Run it in VS Code
 1. Install **VS Code**, then open this folder (`File > Open Folder…`).
@@ -9,17 +10,19 @@ A fishing-themed portfolio. Pick a fish and the rod reels in the section you wan
    (You can also just double-click `index.html`; everything works without a server.)
 
 ## Files
-- `index.html`: all the content. Edit the text for each section here.
-- `css/styles.css`: colors (the variables at the top), the lake scene, and the layout.
+- `index.html`: portfolio content and accessible section navigation.
+- `css/styles.css`: ocean visual system, responsive layout, and reduced-motion styles.
 - `js/config.js`: your email, LinkedIn, GitHub, and the feedback endpoint.
-- `js/app.js`: the fishing animation, theme toggle, deep links, and feedback form.
+- `js/app.js`: depth effects, theme toggle, project interactions, and feedback form.
 - `assets/`: portfolio pictures, including the hero profile photo and TESDA certificate.
 
 ## Try these
-- Click a fish, then use the browser Back button. Links like `index.html#projects` open that section directly.
-- Press the moon/sun button to switch themes (it remembers your choice).
-- Use the arrow keys to move between fish, and Enter to catch one.
-- Submit the feedback form, then open `index.html?admin` to see what was saved in your browser.
+- Scroll to dive deeper; the depth gauge and ocean colors follow your position.
+- Move your pointer underwater to reveal the surroundings with the light.
+- Use the menu button on narrow screens to reach each section.
+- Open project cards for more detail and tap a message bottle to read it.
+- Use the sun/moon button to switch themes (your choice is remembered).
+- Submit feedback, then open `index.html?admin` to see locally saved feedback.
 
 ## Receive feedback from real visitors
 Saved feedback stays in the visitor's own browser unless you connect an endpoint:
