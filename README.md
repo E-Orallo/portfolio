@@ -13,7 +13,7 @@ A fishing-themed portfolio. Pick a fish and the rod reels in the section you wan
 - `css/styles.css`: colors (the variables at the top), the lake scene, and the layout.
 - `js/config.js`: your email, LinkedIn, GitHub, and the feedback endpoint.
 - `js/app.js`: the fishing animation, theme toggle, deep links, and feedback form.
-- `assets/profile.jpg`: the profile photo used in the hero.
+- `assets/`: portfolio pictures, including the hero profile photo and TESDA certificate.
 
 ## Try these
 - Click a fish, then use the browser Back button. Links like `index.html#projects` open that section directly.
