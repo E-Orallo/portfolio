@@ -1,6 +1,6 @@
 # Enrico C. Orallo – Portfolio
 
-A cinematic deep-sea portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge, ocean currents, pointer-lit water, and content reveals respond to the dive.
+A cinematic deep-sea portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge, drifting marine life, mythic sea creatures, pointer-lit water, and content reveals respond to the dive.
 The visual style pairs a calm underwater palette with crisp photography, readable typography, and a compact navigation menu on mobile.
 
 ## Run it in VS Code
@@ -23,6 +23,7 @@ The visual style pairs a calm underwater palette with crisp photography, readabl
 - Open project cards for more detail and tap a message bottle to read it.
 - The ocean starts in deep teal and shifts toward midnight blue as you descend.
 - Watch the light currents drift, guide the desktop light with your pointer, and reveal content as you explore.
+- Look for the manta ray, jellyfish, leviathan, and kraken drifting behind the page.
 - Submit feedback, then open `index.html?admin` to see locally saved feedback.
 
 ## Receive feedback from real visitors
