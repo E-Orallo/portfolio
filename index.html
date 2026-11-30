@@ -135,6 +135,7 @@
             <p>An educational mobile visual novel that teaches Ruby through branching story choices and coding mini-games.</p>
             <ul class="tag-list"><li>Godot 4.6</li><li>GDScript</li><li>Game design</li></ul>
             <p>Built reusable threaded scene loading, fade transitions, animated dialogue, and an introductory cutscene.</p>
+            <button class="project-preview-button" type="button" data-project-preview="white-space">View visual preview <span aria-hidden="true">↗</span></button>
           </div>
         </details>
         <details class="project-card">
@@ -146,6 +147,7 @@
           <div class="project-body">
             <p>A story-driven mobile game with chapter-based scenes, character dialogue, and interactive coding challenges.</p>
             <ul class="tag-list"><li>Godot 4.6</li><li>GDScript</li><li>Interactive narrative</li><li>Android</li></ul>
+            <button class="project-preview-button" type="button" data-project-preview="codeswill7">View visual preview <span aria-hidden="true">↗</span></button>
           </div>
         </details>
         <details class="project-card">
@@ -173,7 +175,15 @@
           </div>
         </details>
       </div>
-      <p class="interaction-hint"><span aria-hidden="true">◎</span> Hover or focus a project card for a sonar ping. Open a card to dive deeper.</p>
+      <p class="interaction-hint"><span aria-hidden="true">◎</span> Open a game card and choose “View visual preview” to see its artwork.</p>
+      <dialog class="project-preview-dialog" id="projectPreviewDialog" aria-labelledby="projectPreviewTitle" aria-describedby="projectPreviewDescription">
+        <button class="project-preview-close" type="button" aria-label="Close project preview">×</button>
+        <p class="eyebrow" id="projectPreviewEyebrow"></p>
+        <h3 id="projectPreviewTitle"></h3>
+        <p class="project-preview-description" id="projectPreviewDescription"></p>
+        <img id="projectPreviewImage" alt="">
+        <p class="project-preview-caption" id="projectPreviewCaption"></p>
+      </dialog>
     </section>
 
     <section class="content-section section-shell" id="skills" data-depth="1100" data-zone="Twilight zone">

@@ -14,13 +14,14 @@ The visual style pairs a calm underwater palette with crisp photography, readabl
 - `css/styles.css`: ocean visual system, responsive layout, and reduced-motion styles.
 - `js/config.js`: your email, LinkedIn, GitHub, and the feedback endpoint.
 - `js/app.js`: scroll-driven depth lighting, project interactions, and feedback form.
-- `assets/`: portfolio pictures, including the hero profile photo and TESDA certificate.
+- `assets/`: portfolio pictures and game preview images, including the hero profile photo and TESDA certificate.
 
 ## Try these
 - Scroll to dive deeper; the depth gauge and ocean colors follow your position.
 - Move your pointer underwater to reveal the surroundings with the light.
 - Use the menu button on narrow screens to reach each section.
 - Open project cards for more detail and tap a message bottle to read it.
+- Open the White Space and CodesWill7 cards and choose **View visual preview** to see a game scene or title art.
 - The ocean starts in deep teal and shifts toward midnight blue as you descend.
 - Watch the light currents drift, guide the desktop light with your pointer, and reveal content as you explore.
 - Look for the manta ray, jellyfish, leviathan, and kraken drifting behind the page.

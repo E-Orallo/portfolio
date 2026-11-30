@@ -278,6 +278,74 @@
     });
   }
 
+  var projectPreviewDialog = document.getElementById('projectPreviewDialog');
+  if (projectPreviewDialog) {
+    var projectPreviewImage = document.getElementById('projectPreviewImage');
+    var projectPreviewTitle = document.getElementById('projectPreviewTitle');
+    var projectPreviewEyebrow = document.getElementById('projectPreviewEyebrow');
+    var projectPreviewDescription = document.getElementById('projectPreviewDescription');
+    var projectPreviewCaption = document.getElementById('projectPreviewCaption');
+    var projectPreviews = {
+      'white-space': {
+        eyebrow: 'GAME SCENE · WHITE SPACE V6.3',
+        title: 'White Space: Expressions in Ruby',
+        description: 'A look inside the story-driven visual novel.',
+        image: 'assets/previews/white-space-scene.png',
+        alt: 'White Space gameplay scene showing Yuri in a room with an open notes panel.',
+        caption: 'In-game scene from the White Space v6.3 project.'
+      },
+      codeswill7: {
+        eyebrow: 'TITLE ART · CODESWILL7',
+        title: 'By the Gods’ Code',
+        description: 'Story-driven game artwork from the CodesWill7 project.',
+        image: 'assets/previews/codeswill-title.png',
+        alt: 'By the Gods’ Code title artwork, showing a masked figure above reaching hands.',
+        caption: 'Title-screen artwork included in the Godot project archive.'
+      }
+    };
+
+    document.querySelectorAll('[data-project-preview]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var preview = projectPreviews[button.getAttribute('data-project-preview')];
+        if (!preview) {
+          console.error('No project preview is configured for this button.');
+          return;
+        }
+        projectPreviewEyebrow.textContent = preview.eyebrow;
+        projectPreviewTitle.textContent = preview.title;
+        projectPreviewDescription.textContent = preview.description;
+        projectPreviewImage.src = preview.image;
+        projectPreviewImage.alt = preview.alt;
+        projectPreviewCaption.textContent = preview.caption;
+        if (typeof projectPreviewDialog.showModal === 'function') {
+          projectPreviewDialog.showModal();
+        } else {
+          projectPreviewDialog.setAttribute('open', '');
+        }
+      });
+    });
+
+    var projectPreviewClose = projectPreviewDialog.querySelector('.project-preview-close');
+    if (projectPreviewClose) {
+      projectPreviewClose.addEventListener('click', function () {
+        if (typeof projectPreviewDialog.close === 'function') projectPreviewDialog.close();
+        else projectPreviewDialog.removeAttribute('open');
+      });
+    }
+    projectPreviewDialog.addEventListener('click', function (event) {
+      if (event.target === projectPreviewDialog) {
+        if (typeof projectPreviewDialog.close === 'function') projectPreviewDialog.close();
+        else projectPreviewDialog.removeAttribute('open');
+      }
+    });
+    projectPreviewDialog.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      if (typeof projectPreviewDialog.close === 'function') projectPreviewDialog.close();
+      else projectPreviewDialog.removeAttribute('open');
+    });
+  }
+
   document.querySelectorAll('[data-cfg]').forEach(function (link) {
     var key = link.getAttribute('data-cfg');
     var value = CFG[key];
