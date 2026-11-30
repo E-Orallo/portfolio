@@ -1,7 +1,7 @@
 # Enrico C. Orallo – Portfolio
 
 A deep-sea themed portfolio for Enrico C. Orallo. Scroll through the projects, skills, experience, and education; the depth gauge and ocean lighting respond to the dive.
-The visual style uses restrained pixel-art details, including a locally rendered pixel portrait, with a compact navigation menu on mobile.
+The visual style pairs a calm underwater palette with crisp photography, readable typography, and a compact navigation menu on mobile.
 
 ## Run it in VS Code
 1. Install **VS Code**, then open this folder (`File > Open Folder…`).
@@ -13,7 +13,7 @@ The visual style uses restrained pixel-art details, including a locally rendered
 - `index.html`: portfolio content and accessible section navigation.
 - `css/styles.css`: ocean visual system, responsive layout, and reduced-motion styles.
 - `js/config.js`: your email, LinkedIn, GitHub, and the feedback endpoint.
-- `js/app.js`: depth effects, theme toggle, project interactions, and feedback form.
+- `js/app.js`: scroll-driven depth lighting, project interactions, and feedback form.
 - `assets/`: portfolio pictures, including the hero profile photo and TESDA certificate.
 
 ## Try these
@@ -21,7 +21,7 @@ The visual style uses restrained pixel-art details, including a locally rendered
 - Move your pointer underwater to reveal the surroundings with the light.
 - Use the menu button on narrow screens to reach each section.
 - Open project cards for more detail and tap a message bottle to read it.
-- Use the sun/moon button to switch themes (your choice is remembered).
+- The surface starts bright and automatically darkens as you descend.
 - Submit feedback, then open `index.html?admin` to see locally saved feedback.
 
 ## Receive feedback from real visitors

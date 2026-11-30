@@ -13,45 +13,8 @@
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarsePointer = window.matchMedia('(pointer: coarse)').matches;
   var framePending = false;
-  var themeButton = document.getElementById('theme');
   var toastElement = document.getElementById('toast');
   var toastTimer;
-
-  var portrait = document.querySelector('.hero-portrait img');
-  function pixelatePortrait() {
-    if (!portrait.naturalWidth || !portrait.naturalHeight || portrait.dataset.pixelated) return;
-    var canvas = document.createElement('canvas');
-    var context = canvas.getContext('2d');
-    if (!context) {
-      console.warn('Pixel portrait effect is unavailable in this browser.');
-      return;
-    }
-
-    canvas.width = 72;
-    canvas.height = 84;
-    var cropRatio = canvas.width / canvas.height;
-    var sourceWidth = Math.min(portrait.naturalWidth, portrait.naturalHeight * cropRatio);
-    var sourceHeight = sourceWidth / cropRatio;
-    var sourceX = (portrait.naturalWidth - sourceWidth) / 2;
-    var sourceY = (portrait.naturalHeight - sourceHeight) / 2;
-    try {
-      context.imageSmoothingEnabled = true;
-      context.drawImage(portrait, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
-      var pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-      for (var i = 0; i < pixels.data.length; i += 4) {
-        pixels.data[i] = Math.min(255, Math.round(pixels.data[i] / 32) * 32);
-        pixels.data[i + 1] = Math.min(255, Math.round(pixels.data[i + 1] / 32) * 32);
-        pixels.data[i + 2] = Math.min(255, Math.round(pixels.data[i + 2] / 32) * 32);
-      }
-      context.putImageData(pixels, 0, 0);
-      portrait.dataset.pixelated = 'true';
-      portrait.src = canvas.toDataURL('image/png');
-    } catch (error) {
-      console.warn('Pixel portrait effect could not be applied.', error);
-    }
-  }
-  if (portrait.complete) pixelatePortrait();
-  else portrait.addEventListener('load', pixelatePortrait, { once: true });
 
   function readStorage(key) {
     try {
@@ -81,38 +44,14 @@
     }, 2400);
   }
 
-  function paintTheme() {
-    var setting = root.getAttribute('data-theme');
-    var dark = setting === 'dark' || (!setting && root.hasAttribute('data-deep'));
-    themeButton.textContent = dark ? '☀️' : '🌙';
-    themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-
-  var savedTheme = readStorage('portfolioTheme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
-  paintTheme();
-
-  themeButton.addEventListener('click', function () {
-    var current = root.getAttribute('data-theme');
-    var currentlyDark = current === 'dark' || (!current && root.hasAttribute('data-deep'));
-    var next = currentlyDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    writeStorage('portfolioTheme', next);
-    paintTheme();
-    updateDepth();
-  });
-
   function colorAt(progress) {
     var stops = [
-      [0, 169, 220, 236],
-      [.18, 93, 171, 194],
-      [.4, 33, 99, 130],
-      [.64, 18, 53, 78],
-      [.84, 9, 26, 43],
-      [1, 4, 13, 26]
+      [0, 237, 246, 245],
+      [.18, 190, 224, 225],
+      [.4, 83, 151, 164],
+      [.64, 28, 76, 94],
+      [.84, 10, 31, 45],
+      [1, 5, 14, 24]
     ];
     for (var i = 1; i < stops.length; i += 1) {
       if (progress <= stops[i][0]) {
@@ -125,23 +64,20 @@
         return 'rgb(' + channels.join(', ') + ')';
       }
     }
-    return 'rgb(4, 13, 26)';
+    return 'rgb(5, 14, 24)';
   }
 
   function updateDepth() {
     framePending = false;
     var maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
     var progress = maxScroll ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    var theme = root.getAttribute('data-theme');
-    var visualProgress = theme === 'light' ? 0 : theme === 'dark' ? 1 : progress;
 
-    root.style.setProperty('--ocean', colorAt(visualProgress));
-    if (theme === 'light' || visualProgress < .28) {
+    root.style.setProperty('--ocean', colorAt(progress));
+    if (progress < .48) {
       root.removeAttribute('data-deep');
     } else {
       root.setAttribute('data-deep', '');
     }
-    paintTheme();
 
     var viewportCenter = window.scrollY + window.innerHeight * .5;
     var activeSection = sections[0];
@@ -177,8 +113,8 @@
       fill.style.width = '';
       dot.style.left = '';
     }
-    darkness.style.opacity = !coarsePointer && !reducedMotion && visualProgress > .4
-      ? String(Math.min(.64, (visualProgress - .4) * 1.1))
+    darkness.style.opacity = !coarsePointer && !reducedMotion && progress > .4
+      ? String(Math.min(.64, (progress - .4) * 1.1))
       : '0';
   }
 
