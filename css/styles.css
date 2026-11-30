@@ -181,6 +181,20 @@ body::before {
 .creature-jellyfish { top: 56%; left: 10%; width: clamp(76px, 10vw, 132px); animation: jelly-drift 13s ease-in-out infinite alternate; }
 .creature-leviathan { right: -5%; bottom: 1%; width: clamp(390px, 49vw, 700px); animation: leviathan-drift 25s ease-in-out infinite alternate; }
 .creature-kraken { bottom: 13%; left: 27%; width: clamp(170px, 23vw, 300px); animation: jelly-drift 17s ease-in-out infinite alternate-reverse; }
+.creature-field .creature-visitor {
+  top: var(--visitor-top);
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: clamp(140px, 18vw, 260px);
+  opacity: 0;
+  animation: visitor-pass 8s ease-in-out forwards;
+}
+@keyframes visitor-pass {
+  0% { transform: translate3d(var(--visitor-start), 0, 0) scaleX(var(--visitor-flip)) scale(.72); opacity: 0; }
+  12%, 78% { opacity: .9; }
+  100% { transform: translate3d(var(--visitor-end), 0, 0) scaleX(var(--visitor-flip)) scale(1.08); opacity: 0; }
+}
 @keyframes creature-glide {
   from { transform: translate3d(-8px, -4px, 0) rotate(-2deg); }
   to { transform: translate3d(12px, 13px, 0) rotate(2deg); }
@@ -474,6 +488,7 @@ h1 span { color: var(--accent-deep); }
   .creature-jellyfish { top: 52%; left: -20px; width: 78px; }
   .creature-leviathan { right: -65%; bottom: 3%; width: 420px; }
   .creature-kraken { bottom: 17%; left: -26%; width: 190px; }
+  .creature-field .creature-visitor { width: 150px; }
   .hero-actions { grid-column: 1 / -1; }
   .hero-facts { grid-column: 1 / -1; margin-top: 18px; font-size: 10px; }
   .scroll-cue { bottom: 40px; }

@@ -24,6 +24,7 @@ The visual style pairs a calm underwater palette with crisp photography, readabl
 - The ocean starts in deep teal and shifts toward midnight blue as you descend.
 - Watch the light currents drift, guide the desktop light with your pointer, and reveal content as you explore.
 - Look for the manta ray, jellyfish, leviathan, and kraken drifting behind the page.
+- A new original deep-sea visitor glides across the background every five seconds.
 - Submit feedback, then open `index.html?admin` to see locally saved feedback.
 
 ## Receive feedback from real visitors

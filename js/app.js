@@ -151,6 +151,27 @@
       bubble.style.setProperty('--drift', ((Math.random() - .5) * 65) + 'px');
       bubbleContainer.appendChild(bubble);
     }
+
+    var creatureField = document.querySelector('.creature-field');
+    var creatureTemplates = Array.prototype.slice.call(creatureField.querySelectorAll('.creature'));
+    window.setInterval(function () {
+      if (document.hidden) return;
+      var source = creatureTemplates[Math.floor(Math.random() * creatureTemplates.length)];
+      var visitor = source.cloneNode(true);
+      var reversed = Math.random() < .5;
+      visitor.classList.add('creature-visitor');
+      visitor.setAttribute('aria-hidden', 'true');
+      visitor.style.setProperty('--visitor-top', (14 + Math.random() * 70).toFixed(1) + 'vh');
+      visitor.style.setProperty('--visitor-start', reversed ? '110vw' : '-30vw');
+      visitor.style.setProperty('--visitor-end', reversed ? '-30vw' : '110vw');
+      visitor.style.setProperty('--visitor-flip', reversed ? '-1' : '1');
+      var cleanupTimer = window.setTimeout(function () { visitor.remove(); }, 8500);
+      visitor.addEventListener('animationend', function () {
+        window.clearTimeout(cleanupTimer);
+        visitor.remove();
+      }, { once: true });
+      creatureField.appendChild(visitor);
+    }, 5000);
   }
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
